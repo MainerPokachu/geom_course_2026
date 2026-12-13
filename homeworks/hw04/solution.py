@@ -1,5 +1,5 @@
 import pathlib
-import field_utils as fu
+from src import data_utils as du
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -18,17 +18,17 @@ def plot_pressure_maps(time_h, radius_m, field_for_plot, levels, vmin, vmax):
         constrained_layout=True
     )
 
-    fu.plot_pcolormesh(
+    du.plot_pcolormesh(
         fig, axes[0], time_h, radius_m, field_for_plot, vmin, vmax
     )
     axes[0].set_title("A. Тепловая карта по ячейкам")
 
-    fu.plot_contourf(
+    du.plot_contourf(
         fig, axes[1], time_h, radius_m, field_for_plot, levels, vmin, vmax
     )
     axes[1].set_title("B. Заливка по уровням и изолинии")
 
-    fu.save_figure(fig, output_dir, "pressure_maps")
+    du.save_figure(fig, output_dir, "pressure_maps")
 
 
 def plot_pressure_isolines(time_h, radius_m, field_for_plot, levels):
@@ -37,20 +37,20 @@ def plot_pressure_isolines(time_h, radius_m, field_for_plot, levels):
         constrained_layout=True
     )
 
-    fu.plot_contour(ax, time_h, radius_m, field_for_plot, levels)
+    du.plot_contour(ax, time_h, radius_m, field_for_plot, levels)
     ax.set_title("Изолинии давления")
-    fu.set_field_axes(ax, time_h, radius_m)
+    du.set_field_axes(ax, time_h, radius_m)
     ax.grid(True, alpha=0.3)
 
-    fu.save_figure(fig2, output_dir, "pressure_isolines")
+    du.save_figure(fig2, output_dir, "pressure_isolines")
 
 
 def main():
     time_h, well_pressure_mpa, well_id, radius_m, observation_pressure_mpa = (
-        fu.read_viz_data(input_path)
+        du.read_viz_data(input_path)
     )
 
-    pressure_field = fu.calculate_pressure_field(
+    pressure_field = du.calculate_pressure_field(
         well_pressure_mpa,
         observation_pressure_mpa
     )
@@ -70,11 +70,11 @@ def main():
         time_h, radius_m, field_for_plot, levels
     )
 
-    fu.save_field_data(
+    du.save_field_data(
         output_path, time_h, radius_m, well_id, pressure_field, levels
     )
 
-    fu.validate_field_data(
+    du.validate_field_data(
         output_path, time_h, radius_m, well_id, pressure_field, levels
     )
 

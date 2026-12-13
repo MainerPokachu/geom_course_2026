@@ -1,5 +1,5 @@
 import pathlib
-import data_utils as du
+from src import data_utils as du
 import pandas as pd
 import numpy as np
 
